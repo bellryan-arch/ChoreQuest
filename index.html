@@ -398,7 +398,13 @@ input::placeholder { color: var(--clr-text3); }
   gap: 12px;
 }
 
+.child-home-hint { margin: 0 0 12px; color: var(--clr-text-muted, var(--clr-text)); }
+.child-card:focus-visible { outline: 3px solid var(--clr-primary); outline-offset: 3px; }
 .child-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
   background: var(--clr-surface);
   border-radius: var(--radius);
   padding: 16px;
@@ -425,6 +431,7 @@ input::placeholder { color: var(--clr-text3); }
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
+.child-card-body, .child-name, .child-level, .child-streak, .today-label, .progress-bar, .progress-fill, .level-progress-bar, .level-progress-fill { display: block; }
 .child-card-header {
   display: flex;
   align-items: center;
@@ -1891,6 +1898,9 @@ input[type="color"] {
 
   <main class="app-main">
     <section class="page active" id="page-dashboard">
+      <h2 class="section-label">Pick your adventurer</h2>
+      <p class="child-home-hint">Choose your name to see today’s quests.</p>
+      <div class="child-cards" id="child-cards"></div>
       <div class="page-intro">
         <div class="date-display" id="date-display"></div>
         <div class="motivational-quote" id="motivational-quote"></div>
@@ -1898,8 +1908,7 @@ input[type="color"] {
       <div class="stats-grid" id="family-stats"></div>
       <div id="learning-connection" style="margin:12px 0;padding:14px 16px;border-radius:15px;background:#f0f3ff;border:1px solid #dfe5ff;line-height:1.5"></div>
       <div class="family-challenge-banner" id="family-challenge-banner" style="display:none"></div>
-      <h3 class="section-label">⚔️ Adventurers</h3>
-      <div class="child-cards" id="child-cards"></div>
+
     </section>
 
     <section class="page" id="page-child">
@@ -1957,8 +1966,9 @@ input[type="color"] {
     </section>
 
     <section class="page" id="page-reports">
-      <div class="page-header">
-        <h2 class="page-title">📊 Analytics</h2>
+      <div class="page-header with-back">
+        <button type="button" class="btn-back" onclick="navigate('parent')">← Parent HQ</button>
+        <h2 class="page-title">📊 Reports</h2>
       </div>
       <div class="report-tabs">
         <button class="tab-btn active" data-tab="weekly">Weekly</button>
@@ -1974,6 +1984,7 @@ input[type="color"] {
         <button class="btn-back" id="btn-back-parent">← Exit</button>
         <h2 class="page-title">🔐 Parent HQ</h2>
       </div>
+      <p><button type="button" class="btn-primary" onclick="navigate('reports')">📊 Family reports</button></p>
       <div id="parent-content"></div>
     </section>
   </main>
@@ -1983,7 +1994,6 @@ input[type="color"] {
     <button class="nav-btn" data-page="quests"><span class="nav-icon">📋</span><span class="nav-label">Quests</span></button>
     <button class="nav-btn" data-page="rewards"><span class="nav-icon">🎁</span><span class="nav-label">Rewards</span></button>
     <button class="nav-btn" data-page="calendar"><span class="nav-icon">📅</span><span class="nav-label">Calendar</span></button>
-    <button class="nav-btn" data-page="reports"><span class="nav-icon">📊</span><span class="nav-label">Reports</span></button>
   </nav>
 
   <div class="modal-overlay" id="modal-overlay" style="display:none">
@@ -3155,39 +3165,39 @@ function renderChildCards() {
     const offset    = C * (1 - weekPct);
 
     return `
-    <div class="child-card" style="--child-color:${child.color}"
+    <button type="button" class="child-card" style="--child-color:${child.color}"
          onclick="navigate('child',{childId:'${child.id}'})">
-      <div class="child-card-header">
-        <div class="child-ring-wrap">
+      <span class="child-card-header">
+        <span class="child-ring-wrap">
           <svg class="progress-ring" viewBox="0 0 80 80">
             <circle class="ring-bg" cx="40" cy="40" r="36"/>
             <circle class="ring-fill" cx="40" cy="40" r="36"
               style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${offset.toFixed(1)};stroke:${child.color}"/>
           </svg>
-          <div class="child-avatar">${child.photo ? `<img src="${child.photo}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">` : child.avatar}</div>
-        </div>
-        <div class="child-info">
-          <div class="child-name">${child.name}</div>
-          <div class="child-level">Lvl ${level} · ${getLevelTitle(level)}</div>
-          <div class="child-streak">${streak > 0 ? '🔥 ' + streak + '-day streak' : '⭐ Start a streak!'}</div>
-        </div>
-      </div>
-      <div class="child-card-body">
-        <div class="today-label">Today: ${todayDone}/${todayTot} quests</div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width:${Math.round(todayPct*100)}%;background:${child.color}"></div>
-        </div>
-        <div class="child-points-row">
+          <span class="child-avatar">${child.photo ? `<img src="${child.photo}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">` : child.avatar}</span>
+        </span>
+        <span class="child-info">
+          <span class="child-name">${child.name}</span>
+          <span class="child-level">Lvl ${level} · ${getLevelTitle(level)}</span>
+          <span class="child-streak">${streak > 0 ? '🔥 ' + streak + '-day streak' : '⭐ Start a streak!'}</span>
+        </span>
+      </span>
+      <span class="child-card-body">
+        <span class="today-label">Today: ${todayDone}/${todayTot} quests</span>
+        <span class="progress-bar">
+          <span class="progress-fill" style="width:${Math.round(todayPct*100)}%;background:${child.color}"></span>
+        </span>
+        <span class="child-points-row">
           <span class="points-badge">⚡ ${avail} pts</span>
-          <div class="level-progress-wrap">
-            <div class="level-progress-bar">
-              <div class="level-progress-fill" style="width:${Math.round(lvPct*100)}%;background:${child.color}"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      ${todayPct >= 1 && todayTot > 0 ? '<div class="all-done-badge">🌟 All Done!</div>' : ''}
-    </div>`;
+          <span class="level-progress-wrap">
+            <span class="level-progress-bar">
+              <span class="level-progress-fill" style="width:${Math.round(lvPct*100)}%;background:${child.color}"></span>
+            </span>
+          </span>
+        </span>
+      </span>
+      ${todayPct >= 1 && todayTot > 0 ? '<span class="all-done-badge">🌟 All Done!</span>' : ''}
+    </button>`;
   }).join('');
 }
 
@@ -3214,6 +3224,11 @@ function renderChildDetail(childId) {
 
   const container = document.getElementById('child-detail-content');
   container.innerHTML = `
+    <div class="section-card">
+      <h3 class="section-title">Today’s quests</h3>
+      ${daily.length === 0 ? '<p class="empty-state">No quests for today.</p>' : ''}
+      <div class="chore-checklist">${daily.map(ch => choreItemHTML(ch, childId)).join('')}</div>
+    </div>
     <div class="child-hero" style="background:linear-gradient(135deg,${child.color}18,${child.color}38)">
       <div class="child-hero-avatar">${child.photo ? `<img src="${child.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover">` : `<span style='font-size:52px'>${child.avatar}</span>`}</div>
       <div class="child-hero-stats">
@@ -3238,11 +3253,7 @@ function renderChildDetail(childId) {
       </div>
     </div>` : ''}
 
-    <div class="section-card">
-      <h3 class="section-title">📋 Daily Quests</h3>
-      ${daily.length === 0 ? '<p class="empty-state">No daily quests assigned</p>' : ''}
-      <div class="chore-checklist">${daily.map(ch => choreItemHTML(ch, childId)).join('')}</div>
-    </div>
+
 
     ${weekly.length > 0 ? `
     <div class="section-card">
