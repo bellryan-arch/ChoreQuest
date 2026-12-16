@@ -1891,15 +1891,15 @@ input[type="color"] {
       <h1 class="app-title">Chore Quest</h1>
     </div>
     <div class="header-right">
-      <button class="btn-icon" id="btn-theme-toggle" title="Toggle theme">🌙</button>
-      <button class="btn-icon" id="btn-parent-mode" title="Parent Mode">🔐</button>
+      <button class="btn-icon" id="btn-theme-toggle" title="Toggle theme" aria-label="Change color theme">🌙</button>
+      <button class="btn-icon" id="btn-parent-mode" title="Parent Mode" aria-label="Parent settings">🔐</button>
     </div>
   </header>
 
   <main class="app-main">
     <section class="page active" id="page-dashboard">
-      <h2 class="section-label">Pick your adventurer</h2>
-      <p class="child-home-hint">Choose your name to see today’s quests.</p>
+      <h2 class="section-label">Choose your name</h2>
+      <p class="child-home-hint">Tap your name to see what to do today.</p>
       <div class="child-cards" id="child-cards"></div>
       <div class="page-intro">
         <div class="date-display" id="date-display"></div>
@@ -3331,7 +3331,7 @@ function choreItemHTML(chore, childId) {
   const cat  = CATEGORY_INFO[chore.category] || { icon: '📌', label: chore.category };
   return `
   <div class="chore-item ${done ? 'chore-done' : ''}">
-    <button class="chore-check ${done ? 'checked' : ''}"
+    <button class="chore-check ${done ? 'checked' : ''}" aria-label="Mark quest complete" aria-pressed="${done}"
             onclick="toggleChore('${chore.id}','${childId}')">${done ? '✓' : ''}</button>
     <div class="chore-item-info">
       <div class="chore-item-name">${chore.name}</div>
